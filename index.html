@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My First PWA</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="container">
+    <h1>My Notes</h1>
+        <textarea id="note" placeholder="Write your note here..."></textarea>
+        <button id="save-btn">Save Note</button>
+        <button id="dark-mode-toggle">Toggle Dark Mode</button>
+        <div id="saved-notes"></div>
+    </div>
+
+    <div id="notes">
+        <!-- Example note structure -->
+        <div class="note">
+            <p>This is a note.</p>
+            <button class="delete-note">Delete</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        document.querySelectorAll('.delete-note').forEach(button => {
+            button.addEventListener('click', function() {
+                this.parentElement.remove();
+            });
+        });
+
+        // Example: attach save button handler without inline onclick
+        document.getElementById('save-btn').addEventListener('click', saveNote);
+    </script>
+</body>
+</html>
